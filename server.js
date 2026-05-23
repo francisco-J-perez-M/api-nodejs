@@ -19,3 +19,14 @@ app.post('/users', (req, res) => {
     usuarios.push(nuevoUsuario);
     res.status(201).json(nuevoUsuario);
 });
+
+// LEER (GET)
+app.get('/users', (req, res) => {
+    res.json(usuarios);
+});
+
+app.get('/users/:id', (req, res) => {
+    const usuario = usuarios.find(u => u.id === parseInt(req.params.id));
+    if (!usuario) return res.status(404).json({ message: "Usuario no encontrado" });
+    res.json(usuario);
+});
