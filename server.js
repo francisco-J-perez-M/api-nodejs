@@ -42,3 +42,12 @@ app.put('/users/:id', (req, res) => {
     
     res.json(usuario);
 });
+
+// ELIMINAR (DELETE)
+app.delete('/users/:id', (req, res) => {
+    const indice = usuarios.findIndex(u => u.id === parseInt(req.params.id));
+    if (indice === -1) return res.status(404).json({ message: "Usuario no encontrado" });
+    
+    usuarios.splice(indice, 1);
+    res.status(204).send();
+});
