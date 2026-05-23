@@ -30,3 +30,15 @@ app.get('/users/:id', (req, res) => {
     if (!usuario) return res.status(404).json({ message: "Usuario no encontrado" });
     res.json(usuario);
 });
+
+// ACTUALIZAR (PUT)
+app.put('/users/:id', (req, res) => {
+    const usuario = usuarios.find(u => u.id === parseInt(req.params.id));
+    if (!usuario) return res.status(404).json({ message: "Usuario no encontrado" });
+    
+    const { name, email } = req.body;
+    if (name) usuario.name = name;
+    if (email) usuario.email = email;
+    
+    res.json(usuario);
+});
