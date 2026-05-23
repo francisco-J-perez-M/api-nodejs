@@ -11,3 +11,11 @@ app.listen(PORT, () => {
 let usuarios = [
     { id: 1, name: "Juan Perez", email: "juan@example.com" }
 ];
+
+// CREAR (POST)
+app.post('/users', (req, res) => {
+    const { name, email } = req.body;
+    const nuevoUsuario = { id: usuarios.length + 1, name, email };
+    usuarios.push(nuevoUsuario);
+    res.status(201).json(nuevoUsuario);
+});
